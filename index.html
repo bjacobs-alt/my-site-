@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>TOP DOG Offline</title>
+  <title>TOP DOG Streaming</title>
   <style>
     body {
       margin: 0;
@@ -30,39 +30,48 @@
     }
 
     button {
-      padding: 10px;
-      margin: 5px;
+      padding: 12px;
+      margin: 8px;
       border: none;
       border-radius: 5px;
       background: red;
       color: white;
       cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: darkred;
     }
   </style>
 </head>
 
 <body>
 
-<header>🔥 TOP DOG PLAYER</header>
-
-<h2>Select a Movie</h2>
-
-<input type="file" id="fileInput" accept="video/*">
+<header>🔥 TOP DOG STREAMING</header>
 
 <video id="player" controls></video>
 
-<script>
-const input = document.getElementById("fileInput");
-const player = document.getElementById("player");
+<div class="buttons">
+  <button onclick="play('https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4')">
+    🎬 Big Buck Bunny (Full Movie)
+  </button>
 
-input.addEventListener("change", function() {
-  const file = this.files[0];
-  if (file) {
-    const url = URL.createObjectURL(file);
-    player.src = url;
-    player.play();
-  }
-});
+  <button onclick="play('https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4')">
+    🎬 Elephant Dream (Full Movie)
+  </button>
+
+  <button onclick="play('https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4')">
+    🍥 Sintel (Anime Style Movie)
+  </button>
+</div>
+
+<script>
+function play(link) {
+  const player = document.getElementById("player");
+  player.src = link;
+  player.play();
+}
 </script>
 
 </body>
